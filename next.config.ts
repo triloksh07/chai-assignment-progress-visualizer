@@ -1,8 +1,12 @@
 import type { NextConfig } from "next";
+import { withAxiom } from "next-axiom";
 
 const nextConfig: NextConfig = {
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    // removeConsole: process.env.NODE_ENV === "production",
+    removeConsole: process.env.NODE_ENV === "production" 
+      ? { exclude: ["error", "warn"] } 
+      : false,
   },
 
   images: {
@@ -14,8 +18,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  
+
   /* more config options here */
 };
 
-export default nextConfig;
+// export default nextConfig;
+export default withAxiom(nextConfig);

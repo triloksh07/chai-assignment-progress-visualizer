@@ -3,13 +3,16 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { get, set, del } from "idb-keyval";
 import { ClassroomRepo, ProgressData } from "@/types";
-import { logger } from "@/lib/logger";
+import { clientLogger as logger } from "@/lib/client-logger";
 
 // ============================================================================
 // ⚙️ THE SWR ENGINE
 // ============================================================================
 const POLL_COOLDOWN_MS = 45 * 60 * 1000; // 45 Minutes
-export function useAssignmentSync(repoFullName: string, cascadeDelayMs: number) {
+export function useAssignmentSync(
+  repoFullName: string,
+  cascadeDelayMs: number
+) {
   const [progress, setProgress] = useState<ProgressData | null>(null);
   const [status, setStatus] = useState<"idle" | "polling" | "fetching">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -61,9 +64,9 @@ export function useAssignmentSync(repoFullName: string, cascadeDelayMs: number) 
         await set(cacheKey, data);
 
         // fire global event to wake up the aggregator
-        if(typeof window !== 'undefined'){
+        if (typeof window !== "undefined") {
           console.info("[EVENT FIRED]: cac_cache_updated");
-          window.dispatchEvent(new Event('cac_cache_updated'));
+          window.dispatchEvent(new Event("cac_cache_updated"));
         }
 
         setError(null);
@@ -75,7 +78,7 @@ export function useAssignmentSync(repoFullName: string, cascadeDelayMs: number) 
         isProcessing.current = false; // Release the lock
       }
     },
-    [repoFullName, cacheKey]
+    [repoFullName, cacheKey, timeKey]
   );
 
   const executeLightPoll = useCallback(
@@ -202,8 +205,7 @@ export function useAssignmentSync(repoFullName: string, cascadeDelayMs: number) 
     progress,
     status,
     error,
-    runLightPoll: executeLightPoll, // Perfectly Stable
-    runHeavySync: runHeavySync, // Perfectly Stable
+    runLightPoll: executeLightPoll,
+    runHeavySync: runHeavySync,
   };
 }
-

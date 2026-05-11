@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from "@/lib/auth";
-import { signIn } from 'next-auth/react';
 import { GitHubLoginButton, GitHubLoginButtonBottom, GitHubLoginButtonNavbar } from '@/app/_components/GitHubLoginButton';
 
 export default async function LandingPage() {
@@ -63,7 +62,7 @@ export default async function LandingPage() {
                         </h1>
 
                         <p className="text-lg text-text-muted max-w-[90%] leading-relaxed">
-                            A unified dashboard for GitHub Classroom. Track all your assignment grades, view test logs, and jump straight to any repository in one click. Skip the GitHub UI navigation and get back to coding.
+                            A unified dashboard for GitHub Classroom. Track all your assignment, view test logs, and jump straight to any repository in one click. Skip the GitHub UI navigation and get back to coding.
                         </p>
 
                         <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-2 w-full">
